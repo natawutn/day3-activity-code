@@ -1,0 +1,22 @@
+[project]
+name = "it-ticket-tracker"
+version = "0.1.0"
+description = "IT Ticket Tracker MVP"
+requires-python = ">=3.9"
+dependencies = [
+    "fastapi>=0.115,<1.0",
+    "pydantic>=2.9,<3.0",
+    "uvicorn>=0.30,<1.0",
+]
+
+[project.optional-dependencies]
+test = [
+    "httpx>=0.27,<1.0",
+    "pytest>=8,<9",
+]
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+pythonpath = ["."]
+testpaths = ["tests"]
+
