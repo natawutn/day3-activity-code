@@ -10,7 +10,9 @@
 
 | Module | หน้าที่ | Interface ที่เปิดให้ caller ใช้ |
 | --- | --- | --- |
-| Application | ประกอบ FastAPI app, configuration, service instance, router และ static frontend | `create_app(seed_data_enabled: bool \| None = None) -> FastAPI` |
+| Application | ประกอบ FastAPI app, service instance, router และ static frontend | `create_app(seed_data_enabled: bool \| None = None) -> FastAPI` |
+| Configuration | resolve explicit argument และ environment สำหรับการเปิด seed data | `resolve_seed_data_enabled(explicit: bool \| None = None) -> bool` |
+| Seed data | สร้าง initial Ticket list ใหม่สำหรับแต่ละ app instance | `build_seed_tickets() -> list[TicketRead]` |
 | Router | เป็น HTTP adapter แปลง request/response และ HTTP error โดยไม่เก็บ business logic | HTTP endpoints ภายใต้ `/api` |
 | Schemas | กำหนดชนิดข้อมูล ชุดค่าที่อนุญาต และ request/response validation | Pydantic models และ string enums |
 | `TicketService` | จัดการ in-memory state, สร้าง ID, ค้นหา, filter, update status, summary และ concurrency | `create`, `list`, `get`, `update_status`, `summary` |
@@ -32,11 +34,13 @@
 .
 ├── apps/
 │   └── backend/
-│       ├── main.py                 # app factory, configuration, router/static registration
+│       ├── config.py               # environment และ explicit configuration resolution
+│       ├── main.py                 # app factory และ router/static registration
 │       ├── router/
 │       │   └── tickets.py          # HTTP endpoints และ HTTP error mapping
 │       ├── schemas/
 │       │   └── ticket.py           # enums และ Pydantic request/response models
+│       ├── seed.py                 # fresh seed-ticket factory
 │       └── services/
 │           └── ticket_service.py   # business logic และ in-memory operations
 ├── frontend/
@@ -274,7 +278,7 @@ Frontend ต้อง map `422` ของ create form ไปยัง field ท�
 
 1. **Schemas** — สร้าง enums, request/response models, whitespace validator และ Ticket ID validation โดยยืนยันว่า JSON values ตรงกับ Requirement
 2. **Service** — สร้าง `TicketService(initial_tickets)` และ interface `create`, `list`, `get`, `update_status`, `summary`; เพิ่ม copy-on-input/output, ID generation และ lock รอบ mutation
-3. **Configuration and seed** — สร้าง seed factory ที่คืน object ใหม่ทุก app instance และ app factory ที่ resolve explicit argument ก่อน `IT_TICKET_SEED_DATA` โดยเปิดเป็น default
+3. **Configuration and seed** — แยก configuration resolver และ seed factory ออกจาก app assembly; seed factory ต้องคืน object ใหม่ทุก app instance และ resolver ต้องใช้ explicit argument ก่อน `IT_TICKET_SEED_DATA` โดยเปิดเป็น default
 4. **Router** — สร้าง endpoints ตาม contract, map service exceptions เป็น `404`/`409`/`500` และประกาศ summary route ก่อน dynamic ID route
 5. **Application assembly** — inject service เข้า router, ลงทะเบียน `/api` routes แล้ว mount `frontend/` ที่ `/`
 6. **Frontend** — สร้าง single-page markup, Tailwind styles, fetch helpers, rendering, create/filter/update flows และ loading/empty/error states

@@ -75,7 +75,7 @@
           <div class="h-32 animate-pulse rounded-2xl bg-ink/5"></div>
           <div class="h-32 animate-pulse rounded-2xl bg-ink/5"></div>
         </div>
-        <div id="summary-error" class="hidden rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-800" role="alert"></div>
+        <div id="summary-error" class="rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-800" role="alert" hidden></div>
         <div id="summary-cards" class="hidden grid-cols-1 gap-3 sm:grid-cols-3">
           <article class="rounded-2xl border border-ink/10 bg-white p-5 shadow-card">
             <div class="mb-8 h-2 w-2 rounded-full bg-coral"></div>
@@ -109,17 +109,17 @@
             <p class="mt-2 text-sm leading-6 text-ink/55">กรอกรายละเอียดเพื่อส่งต่อให้ทีม IT</p>
           </div>
 
-          <div id="form-error" class="mb-4 hidden rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert"></div>
+          <div id="form-error" class="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800" role="alert" hidden></div>
           <form id="ticket-form" novalidate>
             <div class="mb-4">
               <label for="title" class="mb-1.5 block text-sm font-bold">หัวข้อ</label>
               <input id="title" name="title" type="text" required aria-describedby="title-error" class="focus-ring w-full rounded-xl border border-ink/15 bg-paper/60 px-3.5 py-3 text-sm placeholder:text-ink/35" placeholder="เช่น เชื่อมต่อ Wi-Fi ไม่ได้" />
-              <p id="title-error" class="mt-1.5 hidden text-xs text-red-700"></p>
+              <p id="title-error" class="mt-1.5 text-xs text-red-700" hidden></p>
             </div>
             <div class="mb-4">
               <label for="description" class="mb-1.5 block text-sm font-bold">รายละเอียด</label>
               <textarea id="description" name="description" required rows="4" aria-describedby="description-error" class="focus-ring w-full resize-y rounded-xl border border-ink/15 bg-paper/60 px-3.5 py-3 text-sm placeholder:text-ink/35" placeholder="อธิบายอาการหรือสิ่งที่เกิดขึ้น"></textarea>
-              <p id="description-error" class="mt-1.5 hidden text-xs text-red-700"></p>
+              <p id="description-error" class="mt-1.5 text-xs text-red-700" hidden></p>
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -128,7 +128,7 @@
                   <option value="">เลือก</option>
                   <option>Hardware</option><option>Software</option><option>Network</option><option>Account</option>
                 </select>
-                <p id="category-error" class="mt-1.5 hidden text-xs text-red-700"></p>
+                <p id="category-error" class="mt-1.5 text-xs text-red-700" hidden></p>
               </div>
               <div>
                 <label for="priority" class="mb-1.5 block text-sm font-bold">ความสำคัญ</label>
@@ -136,7 +136,7 @@
                   <option value="">เลือก</option>
                   <option>Low</option><option>Medium</option><option>High</option>
                 </select>
-                <p id="priority-error" class="mt-1.5 hidden text-xs text-red-700"></p>
+                <p id="priority-error" class="mt-1.5 text-xs text-red-700" hidden></p>
               </div>
             </div>
             <button id="submit-ticket" type="submit" class="focus-ring mt-6 flex w-full items-center justify-center rounded-xl bg-ink px-4 py-3 text-sm font-black text-white transition hover:bg-forest disabled:cursor-not-allowed disabled:opacity-55">
@@ -163,12 +163,12 @@
             </div>
           </div>
 
-          <div id="list-error" class="mb-4 hidden rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-800" role="alert"></div>
+          <div id="list-error" class="mb-4 rounded-2xl border border-red-200 bg-red-50 p-5 text-sm text-red-800" role="alert" hidden></div>
           <div id="list-loading" class="space-y-3" aria-label="กำลังโหลดรายการ Ticket">
             <div class="h-44 animate-pulse rounded-2xl bg-ink/5"></div>
             <div class="h-44 animate-pulse rounded-2xl bg-ink/5"></div>
           </div>
-          <div id="empty-state" class="hidden rounded-3xl border border-dashed border-ink/20 bg-white/60 px-6 py-16 text-center">
+          <div id="empty-state" class="rounded-3xl border border-dashed border-ink/20 bg-white/60 px-6 py-16 text-center" hidden>
             <div class="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-full bg-lime text-xl">✓</div>
             <h3 class="font-black">ยังไม่มี Ticket ในรายการนี้</h3>
             <p class="mt-2 text-sm text-ink/50">ลองเลือกสถานะอื่น หรือแจ้งปัญหาใหม่</p>
