@@ -18,10 +18,10 @@ from apps.backend.services.ticket_service import (
 )
 
 
-def _internal_state_error(error: InvalidTicketStateError) -> HTTPException:
+def _internal_state_error(_: InvalidTicketStateError) -> HTTPException:
     return HTTPException(
         status_code=http_status.HTTP_500_INTERNAL_SERVER_ERROR,
-        detail=str(error) or "Invalid internal ticket state",
+        detail="Invalid internal ticket state",
     )
 
 
@@ -82,4 +82,3 @@ def create_ticket_router(service: TicketService) -> APIRouter:
             raise _internal_state_error(error) from error
 
     return router
-

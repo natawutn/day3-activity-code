@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import Annotated
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
 
 
 class Category(str, Enum):
@@ -37,6 +37,13 @@ class TicketCreate(BaseModel):
     category: Category
     priority: Priority
 
+    @field_validator("title", "description")
+    @classmethod
+    def reject_blank_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("must not be blank")
+        return value
+
 
 class TicketStatusUpdate(BaseModel):
     model_config = ConfigDict(extra="ignore")
@@ -61,4 +68,3 @@ class SummaryResponse(BaseModel):
     open_count: int = Field(alias="Open", ge=0)
     in_progress_count: int = Field(alias="In Progress", ge=0)
     resolved_count: int = Field(alias="Resolved", ge=0)
-

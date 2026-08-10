@@ -2,6 +2,7 @@ import os
 from typing import List, Optional
 
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
 from apps.backend.router.tickets import create_ticket_router
 from apps.backend.schemas.ticket import TicketRead
@@ -63,6 +64,11 @@ def create_app(seed_data_enabled: Optional[bool] = None) -> FastAPI:
     service = TicketService(initial_tickets)
 
     app = FastAPI(title="IT Ticket Tracker")
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=["*"],
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
     app.include_router(create_ticket_router(service))
     return app
-
